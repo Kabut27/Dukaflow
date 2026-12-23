@@ -1,0 +1,99 @@
+================================================================================
+VENDOR GUIDE — MWONGOZO WA VENDOR / HOW TO ADD PRODUCTS & STOCK (SW & EN)
+================================================================================
+
+[KISWAHILI — MWONGOZO WA VENDOR PEKEE]
+--------------------------------------------------------------------------------
+1. KUONGEZA BIDHAA MPYA ("➕ Ongeza Bidhaa")
+   - Fungua duka lako kwa kutuma /vendor (baada ya duka lako kuidhinishwa na
+     kuwa ACTIVE)[span_127](start_span)[span_127](end_span).
+   - Bonyeza "➕ Ongeza Bidhaa" kisha tuma ujumbe MMOJA kwa mpangilio huu
+     ukitenganisha kwa alama ya "|":
+       Jina la Bidhaa | Bei (USDT) | Maelezo | Aina
+
+   - Aina za bidhaa zinazoruhusiwa kwa Vendor:
+       CODE   -> Maandishi, codes, au keys (mstari 1 = kipande 1)[span_128](start_span)[span_128](end_span)
+       FILE   -> Mafaili ya kupakua (faili 1 = kipande 1)[span_129](start_span)[span_129](end_span)
+       ESIM   -> Picha ya QR au LPA string[span_130](start_span)[span_130](end_span)
+       MANUAL -> Huduma au bidhaa ya delivery ya mkono (ina Escrow ya saa 24)[span_131](start_span)[span_131](end_span)
+
+   - Mifano sahihi:
+       Netflix 30 Days | 4.50 | Akaunti ya siku 30 inafanya kazi papo hapo | CODE[span_132](start_span)[span_132](end_span)
+       Ubunifu Logo | 15.00 | Logo 2 za HD ndani ya saa 24 | MANUAL[span_133](start_span)[span_133](end_span)
+
+   - Kumbuka: Bidhaa mpya au iliyohaririwa husubiri idhini ya Mmiliki kabla
+     haijaonekana sokoni[span_134](start_span)[span_134](end_span). Aina za XUI na SSH_FILE haziruhusiwi kwa
+     vendors[span_135](start_span)[span_135](end_span).
+
+2. KUPAKIA STOO ("📦 Bidhaa & Stoo" -> Chagua Bidhaa -> "📥 Pakia Stoo")
+   - Maandishi / Codes: Tuma ujumbe wa maandishi ambapo MSTARI MMOJA = KIPANDE 1[span_136](start_span)[span_136](end_span).
+     Ukibandika mistari 10, mfumo unahesabu vipande 10 vilivyo tayari kuuzwa[span_137](start_span)[span_137](end_span).
+   - Picha ya QR: Tuma picha moja kwa moja (usitume kama Document/File)[span_138](start_span)[span_138](end_span).
+     Picha 1 = kipande 1[span_139](start_span)[span_139](end_span).
+   - Mafaili (.hc, .npvt, .ovpn, .pdf, .zip, n.k.): Tuma kama Document / File[span_140](start_span)[span_140](end_span).
+     Faili 1 = kipande 1[span_141](start_span)[span_141](end_span).
+   - Mfumo unaruka nakala zinazojirudia kiotomatiki ili kuepusha makosa[span_142](start_span)[span_142](end_span).
+   - Ukimaliza kupakia stoo, bonyeza "✅ Nimemaliza[span_143](start_span)"[span_143](end_span).
+
+3. KUTUMA BIDHAA YA MANUAL, CHAT YA ODA & KUTOA SALIO
+   - Oda za MANUAL: Ukipata oda ya MANUAL, tumia "🚚 Oda za Delivery" au
+     kitufe cha "📦 Tuma Bidhaa" kumfikishia mteja ujumbe/picha/faili[span_144](start_span)[span_144](end_span).
+     Baada ya kutuma, fedha hukaa Escrow hadi mteja athibitishe au zipite
+     saa 24 bila mgogoro[span_145](start_span)[span_145](end_span).
+   - Order Chat: Tumia "💬 Chat na Mteja" kuwasiliana na mnunuzi kwa usalama
+     bila kufichua namba ya simu wala username binafsi[span_146](start_span)[span_146](end_span).
+   - Kuponi za Duka: Tumia "🏷️ Kuponi Zangu" kuunda kuponi zinazotumika kwa
+     bidhaa za duka lako pekee[span_147](start_span)[span_147](end_span).
+   - Kutoa Salio (Withdraw): Tumia "💸 Omba Malipo" kuomba kutoa salio la
+     Available (min $1.00 USDT) kwenda njia yako ya malipo iliyosajiliwa[span_148](start_span)[span_148](end_span).
+
+4. KUBADILI AU KUFICHA BIDHAA
+   - Bonyeza "✏️ Rekebisha Bidhaa" kubadili jina, bei, au maelezo[span_149](start_span)[span_149](end_span).
+   - Tumia kitufe cha kuficha au kurudisha bidhaa hewani muda wowote[span_150](start_span)[span_150](end_span).
+
+--------------------------------------------------------------------------------
+[ENGLISH — VENDOR GUIDE ONLY]
+--------------------------------------------------------------------------------
+1. ADD A NEW PRODUCT ("➕ Ongeza Bidhaa")
+   - Open your shop dashboard by sending /vendor (once your shop is APPROVED /
+     ACTIVE)[span_151](start_span)[span_151](end_span).
+   - Tap "➕ Ongeza Bidhaa" and send ONE message separated by "|":
+       Product Name | Price (USDT) | Description | Type
+
+   - Allowed vendor product types:
+       CODE   -> Text, codes, or keys (1 line = 1 item)[span_152](start_span)[span_152](end_span)
+       FILE   -> Downloadable files (1 file = 1 item)[span_153](start_span)[span_153](end_span)
+       ESIM   -> QR photo or LPA string[span_154](start_span)[span_154](end_span)
+       MANUAL -> Service or manual delivery item (24h Escrow protection)[span_155](start_span)[span_155](end_span)
+
+   - Valid examples:
+       Netflix 30 Days | 4.50 | 30-day account delivered instantly | CODE[span_156](start_span)[span_156](end_span)
+       Logo Design | 15.00 | 2 HD logo concepts within 24h | MANUAL[span_157](start_span)[span_157](end_span)
+
+   - Note: New or edited products require Owner approval before going live[span_158](start_span)[span_158](end_span).
+     XUI and SSH_FILE types are restricted from vendor listings[span_159](start_span)[span_159](end_span).
+
+2. UPLOAD STOCK ("📦 Bidhaa & Stoo" -> Select Product -> "📥 Pakia Stoo")
+   - Text / Codes: Send a text message where 1 LINE = 1 ITEM[span_160](start_span)[span_160](end_span).
+     Pasting 10 lines adds 10 separate sellable items[span_161](start_span)[span_161](end_span).
+   - QR Photo: Send as a normal Photo (not as a Document/File). 1 photo = 1 item[span_162](start_span)[span_162](end_span).
+   - Files (.hc, .npvt, .ovpn, .pdf, .zip, etc.): Send as Document / File[span_163](start_span)[span_163](end_span).
+     1 file = 1 item[span_164](start_span)[span_164](end_span).
+   - Duplicate items are automatically skipped to prevent errors[span_165](start_span)[span_165](end_span).
+   - Tap "✅ Nimemaliza" once you finish uploading[span_166](start_span)[span_166](end_span).
+
+3. MANUAL ORDER DELIVERY, ORDER CHAT & WITHDRAWALS
+   - MANUAL Orders: Use "🚚 Oda za Delivery" or "📦 Tuma Bidhaa" to deliver
+     text/media/files to the buyer[span_167](start_span)[span_167](end_span). Funds remain in Escrow until buyer
+     confirmation or 24h elapses without a dispute[span_168](start_span)[span_168](end_span).
+   - Order Chat: Use "💬 Chat na Mteja" to message buyers anonymously without
+     exposing phone numbers or personal handles[span_169](start_span)[span_169](end_span).
+   - Shop Coupons: Use "🏷️ Kuponi Zangu" to create promo codes scoped strictly
+     to your own shop's products[span_170](start_span)[span_170](end_span).
+   - Withdrawals: Tap "💸 Omba Malipo" to request a payout from Available
+     balance (min $1.00 USDT) to your registered payout info[span_171](start_span)[span_171](end_span).
+
+4. EDIT OR HIDE LISTINGS
+   - Tap "✏️ Rekebisha Bidhaa" to update name, price, or description[span_172](start_span)[span_172](end_span).
+   - Toggle product visibility anytime from your product details menu[span_173](start_span)[span_173](end_span).
+================================================================================

@@ -1,0 +1,37 @@
+services:
+  esim-bot:
+    build: .
+    container_name: dukabot
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    env_file:
+      - .env
+    environment:
+      # Bind all interfaces inside the container so the local-only host port map (127.0.0.1:8787) works.
+      SELCOM_SMS_WEBHOOK_HOST: "${SELCOM_SMS_WEBHOOK_HOST:-0.0.0.0}"
+    user: "10001:10001"
+    volumes:
+      - ./data:/app/data
+      - ./:/app/host_src:ro
+    # ---- Security hardening ----
+    read_only: true                 # container filesystem is immutable (only ./data and /tmp are writable)
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    cap_drop:
+      - ALL                         # no Linux capabilities
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    # Local-only port for Selcom SMS webhook (reverse-proxied via Caddy HTTPS)
+    ports:
+      - "127.0.0.1:8787:8787"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

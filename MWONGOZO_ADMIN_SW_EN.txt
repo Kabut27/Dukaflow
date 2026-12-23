@@ -1,0 +1,362 @@
+================================================================================
+DUKABOT — MWONGOZO KAMILI WA ADMIN / COMPLETE ADMIN MANUAL (SW & EN)
+================================================================================
+
+================================================================================
+SEHEMU 1: KISWAHILI — MWONGOZO KAMILI WA ADMIN
+================================================================================
+
+1. USIMAMIZI WA DUKA, BIDHAA & STOO (/admin -> Store & Stock)
+   - Kuongeza & Kuhariri Bidhaa: Weka jina (EN/SW), maelezo marefu hadi herufi
+     3,500, kategoria, bei ya USDT, bei maalum ya TZS, na picha ya bidhaa[span_5](start_span)[span_5](end_span).
+   - Aina za Bidhaa:
+       * ESIM     : QR / LPA zinazozalisha picha ya QR & 1-Tap iOS install link[span_6](start_span)[span_6](end_span).
+       * CODE     : Maandishi / voucher / keys (bulk upload kupitia .txt au text)[span_7](start_span)[span_7](end_span).
+       * FILE     : Mafaili ya kawaida (.hc, .npvt, .ovpn, .pdf, .zip, n.k.)[span_8](start_span)[span_8](end_span).
+       * MANUAL   : Huduma za kukamilishwa kwa mkono na Admin au Vendor[span_9](start_span)[span_9](end_span).
+       * XUI      : Akaunti za 3x-ui VPN zinazoundwa na kurenewiwa kiotomatiki[span_10](start_span)[span_10](end_span).
+       * XUI_FILE : Faili la VPN (.npvt/.npv4) linalounganishwa na UUID ya 3x-ui[span_11](start_span)[span_11](end_span).
+       * SSH_FILE : Faili la SSH VPN (.npvt/.npv4/.npvs) lenye utambulisho wa user[span_12](start_span)[span_12](end_span).
+   - Local Payment Only (TZS Pekee): Washa mode hii kwenye bidhaa ili ionyeshe
+     bei ya TZS pekee na izuie kabisa malipo ya USDT, Wallet, na Reseller USDT[span_13](start_span)[span_13](end_span).
+   - Country Lock: Funga bidhaa kwa nchi maalum (+255, +254, n.k.) au zuia nchi
+     fulani (!+234) kupitia uthibitisho wa namba ya simu ya Telegram[span_14](start_span)[span_14](end_span).
+   - Stoo, Batches & Redeem Codes: Kila kipande cha stoo kina Redeem Code yake
+     iliyohifadhiwa kwa encryption; unaweza kuhifadhi (Reserve), kuweka Batch
+     Tag / Expiry / Unit Cost, kuona ripoti ya faida/COGS, au kutoa code mpya[span_15](start_span)[span_15](end_span).
+
+2. MFUMO WA MALIPO, WEBHOOK & WALLET
+   - Selcom Lipa Namba (TZS):
+       * Strict TransID Mode ipo ON kwa default — mteja analipa kwa Mobile Money
+         pekee (sio Benki) kisha ana-paste SMS ya Selcom[span_16](start_span)[span_16](end_span).
+       * Webhook ya MacroDroid (/sms au kitufe cha "📲 Selcom SMS Monitor")
+         inalinganisha TransID & kiasi kiotomatiki na kutuma bidhaa papo hapo[span_17](start_span)[span_17](end_span).
+       * Usalama wa Webhook: Tumia header ya X-Webhook-Secret au Bearer token;
+         matumizi ya secret kupitia query string yamezimwa kwa default
+         (ALLOW_LEGACY_QUERY_SECRET=0) ili kuzuia siri kuvuja kwenye logs[span_18](start_span)[span_18](end_span)[span_19](start_span)[span_19](end_span).
+       * Kama MacroDroid iko offline, ombi linaenda kwa Admin/Staff kuthibitisha[span_20](start_span)[span_20](end_span).
+   - Binance Pay & USDT BEP20:
+       * Binance Pay huhakikiwa kiotomatiki kupitia Note (Order Code) au Pay Order ID[span_21](start_span)[span_21](end_span).
+       * BEP20 huhakikiwa kupitia TxID iliyowasilishwa na mteja (ikiwa na ulinzi
+         wa anwani, muda, na fee tolerance)[span_22](start_span)[span_22](end_span).
+   - Wallet & Top-Up (/wtop): Wateja huongeza salio la Wallet (USDT) na kulipa
+     bidhaa papo hapo kwa uthibitisho wa hatua 2[span_23](start_span)[span_23](end_span).
+   - Oda, Refund & Replacement (/order): Owner anaweza kutafuta oda yoyote,
+     kurudisha pesa (Wallet au Manual — yenye 2FA & Audit Log), au kubadilisha
+     bidhaa ya mteja kwenda kifurushi kingine[span_24](start_span)[span_24](end_span).
+
+3. 3x-ui VPN & 1-CLICK RENEWAL
+   - Usanidi unafanyika moja kwa moja ndani ya /admin -> Setup (URL, API Token
+     au Username/Password, Inbound ID, GB Limit, na Validity Days)[span_25](start_span)[span_25](end_span).
+   - Wateja wa 3x-ui wanaona matumizi ya data na wanaweza kufanya "Renew Same File"
+     (kuongeza muda/data kwenye faili lilelile bila kupakua jipya)[span_26](start_span)[span_26](end_span).
+   - Admin anaweza kuzima/kuwasha client, ku-reset traffic, au ku-renew kupitia /order[span_27](start_span)[span_27](end_span).
+
+4. MULTI-VENDOR MARKETPLACE (/vendor & /admin -> Vendors)
+   - Wauzaji wanaomba duka (/vendor), Owner anakubali au kusimamisha duka,
+     anakagua bidhaa mpya za vendor, na kupitisha maombi ya kutoa salio[span_28](start_span)[span_28](end_span).
+   - Mwongozo wa Vendor unatokea na kufanya kazi tu mara vendor anapoidhinishwa
+     (ACTIVE) na hujitokeza pia kwenye ujumbe wake wa approval[span_29](start_span)[span_29](end_span).
+   - Oda za MANUAL za vendor zinatumia Escrow (fedha hukaa salama hadi mteja
+     athibitishe au zipite saa 24; kukiwa na mgogoro fedha hugandishwa)[span_30](start_span)[span_30](end_span).
+   - Order Chat inawawezesha mteja na vendor kuzungumza bila kuonana taarifa binafsi[span_31](start_span)[span_31](end_span).
+   - Vendor haruhusiwi kuunda bidhaa za XUI/SSH_FILE, na ukim-ban mtumiaji duka
+     lake husimamishwa kiotomatiki[span_32](start_span)[span_32](end_span).
+
+5. CHANNELS HUB, PROMO & UKUAJI (GROWTH)
+   - Channels Hub (hadi channels 6): Live pinned stock boards zinazojisasisha
+     zenyewe, Post Builder, Scheduled Posts (1h–24h), Per-Channel Social Proof,
+     na Channel Analytics (_c_<tag> tracking)[span_33](start_span)[span_33](end_span).
+   - Promo Tools: Flash Sales, Bundle Volume Discounts, Loyalty Cashback Tiers,
+     Promo Coupons, Welcome Gift + Channel Join Gate, VIP Reseller Bulk Portal
+     (/reseller), na Segmented Broadcasts (/broadcast)[span_34](start_span)[span_34](end_span).
+
+6. MUUNDO WA DOMAIN/SERVICES, SUPPORT, RBAC & UENDESHAJI
+   - Domain & Services (app/domain/ & app/services/): Uwezo wa aina za bidhaa,
+     hesabu za Decimal/units, bei/quotes, checkout, provisioning, na channel
+     adapters (Telegram, Web REST API, WhatsApp) vimetenganishwa safi ili
+     kuhudumia vituo vyote kwa sheria zilezile[span_35](start_span)[span_35](end_span).
+   - Live Support: In-Bot Inbox (/inbox) yenye quick replies, au Forum Topics
+     supergroup (/bind_support)[span_36](start_span)[span_36](end_span).
+   - RBAC Staff (/staff): Staff wanaweza kusaidia Support na approvals ndogo chini
+     ya kikomo cha TZS, huku mipangilio nyeti ikibaki kwa Owner pekee[span_37](start_span)[span_37](end_span).
+   - Usalama: Owner TOTP 2FA (/2fa), Audit Log (/audit), Fraud Monitor (/fraud),
+     Ban Manager (/ban), na faili la .env lililofungwa kwa chmod 600[span_38](start_span)[span_38](end_span).
+   - Ripoti & Backups: /chart (chati za mauzo), /csv (export salama ya Excel),
+     /digest (ripoti ya usiku + toggle ya GUI), /health (RAM, Disk, DB, Binance Weight),
+     auto-backup iliyosimbwa (AES-256-GCM), na deploy_safe.sh yenye dukabot:rollback[span_39](start_span)[span_39](end_span).
+
+================================================================================
+SECTION 2: ENGLISH — COMPLETE ADMIN OVERVIEW (HOW THE BOT WORKS)
+================================================================================
+
+1. STORE, PRODUCTS & INVENTORY (/admin -> Store & Stock)
+   - Product Management: Bilingual EN/SW titles, descriptions up to 3,500 chars,
+     categories, USDT price, optional fixed TZS price, and product photos[span_40](start_span)[span_40](end_span).
+   - Supported Types: ESIM (auto QR + iOS 1-tap), CODE (bulk .txt/text), FILE
+     (documents/configs), MANUAL (hand-delivered services), XUI (auto 3x-ui VPN),
+     XUI_FILE (UUID-bound VPN files), and SSH_FILE (SSH VPN config files)[span_41](start_span)[span_41](end_span).
+   - Local Payment Only (TZS Only): Enforces TZS-only display and blocks USDT,
+     Wallet, and Reseller USDT checkout server-side across the entire bot[span_42](start_span)[span_42](end_span).
+   - Country Lock: Allowlist/blocklist calling codes verified via Telegram phone
+     contact sharing[span_43](start_span)[span_43](end_span).
+   - Inventory & Redeem Codes: Encrypted redeem codes per stock item, reserve
+     protection, supplier batch tracking, expiry guard, and COGS profit reports[span_44](start_span)[span_44](end_span).
+
+2. PAYMENTS, WEBHOOK SECURITY & WALLET
+   - Selcom Lipa Namba (TZS): Strict TransID Mode enabled by default; Mobile
+     Money only (bank transfers rejected). MacroDroid SMS webhook (/sms) matches
+     payments automatically with manual review fallback when offline[span_45](start_span)[span_45](end_span).
+   - Webhook Security: Pass secrets via X-Webhook-Secret or Bearer header; query
+     string secrets default to disabled (ALLOW_LEGACY_QUERY_SECRET=0) to avoid
+     leaking credentials in proxy/access logs[span_46](start_span)[span_46](end_span)[span_47](start_span)[span_47](end_span).
+   - Binance Pay & USDT BEP20: Automated verification via Payment Note / Pay
+     Order ID (Binance Pay) or submitted TxID with anti-hijack bounds (BEP20)[span_48](start_span)[span_48](end_span).
+   - Wallet & Top-Up (/wtop): Atomic integer-unit wallet ledger with 2-step
+     checkout confirmation and self-service top-ups[span_49](start_span)[span_49](end_span).
+   - Order Management (/order): Full order lookup, 2FA-protected Wallet/Manual
+     refunds (with revenue exclusion & referral/cashback clawback), and safe
+     cross-product replacements[span_50](start_span)[span_50](end_span).
+
+3. 3x-ui VPN & 1-CLICK RENEWAL
+   - Live configuration via /admin -> Setup with automatic cookie re-login[span_51](start_span)[span_51](end_span).
+   - Customers inspect live usage and extend the same VPN file/UUID via 1-click
+     renewal; Owners inspect/toggle/reset/renew clients directly from /order[span_52](start_span)[span_52](end_span).
+
+4. MULTI-VENDOR MARKETPLACE (/vendor & /admin -> Vendors)
+   - Vendor onboarding, moderation, payout approvals, 24h manual-delivery Escrow
+     with dispute freeze, anonymous Buyer-Vendor Order Chat, and strict type
+     isolation (CODE/FILE/ESIM/MANUAL only)[span_53](start_span)[span_53](end_span).
+   - Vendor Stock Guide is strictly restricted to APPROVED (ACTIVE) vendors and
+     is attached automatically to the vendor's approval DM[span_54](start_span)[span_54](end_span).
+
+5. CHANNELS HUB, PROMOTIONS & GROWTH
+   - Up to 6 auto-updating pinned Channel Stock Boards, Post Builder with
+     Scheduled Posts (1h–24h), Per-Channel Social Proof toggles, and per-channel
+     conversion analytics[span_55](start_span)[span_55](end_span).
+   - Flash Sales, Bundle Tiers, Loyalty Cashback, Promo Coupons, Welcome Gifts
+     with Channel Gate, VIP Reseller Bulk Portal (/reseller), and Broadcasts[span_56](start_span)[span_56](end_span).
+
+6. DOMAIN/SERVICES ARCHITECTURE, SUPPORT, RBAC & OPERATIONS
+   - Decoupled Core (app/domain/ & app/services/): Capability specs, Decimal/unit
+     math, catalog pricing/quotes, checkout, provisioning, and multi-channel
+     adapters (Telegram, Web REST API, WhatsApp) share identical business rules[span_57](start_span)[span_57](end_span).
+   - In-Bot Support Inbox (/inbox) or Forum Topics bridge (/bind_support)[span_58](start_span)[span_58](end_span).
+   - Owner vs. Staff RBAC (/staff), Ban Manager (/ban), fail-closed Owner TOTP
+     2FA (/2fa), Audit Log (/audit), Fraud Monitor (/fraud), Sales Charts (/chart),
+     CSV Export (/csv), Daily Digest (/digest), /health (+ Binance API Weight),
+     AES-256-GCM encrypted backups, and rollback-enabled deploy_safe.sh[span_59](start_span)[span_59](end_span).
+
+
+====================================================================
+MWONGOZO KAMILI WA 3X-UI AUTO-VPN (SW / EN)
+====================================================================
+
+1. MUUNGANISHO WA PANEL (3x-ui v3.x — API TOKEN PEKEE / BEARER ONLY)
+--------------------------------------------------------------------
+[SW]
+Bot inaunganishwa na 3x-ui v3.x kwa kutumia API Token (Bearer) pekee —
+haihitaji Username wala Password, na inafanya kazi hata kama 2FA iko ON[span_60](start_span)[span_60](end_span).
+• Hatua 1 (Kwenye 3x-ui): Ingia Settings -> Security -> API Token ->
+  tengeneza Token yenye ruhusa ya Admin (Admin scope)[span_61](start_span)[span_61](end_span).
+• Hatua 2 (Kwenye Bot): Fungua /admin -> Setup -> 🚀 3x-ui VPN API:
+  - Panel URL: Weka URL kamili pamoja na secret subpath (mfano:
+    https://g.rayoo.uk/SUBPATH_YAKO)[span_62](start_span)[span_62](end_span).
+  - API Token: Bandika token yako (ujumbe unafutwa kiotomatiki na
+    kuhifadhiwa kwa encryption; user/pass za zamani hufutwa)[span_63](start_span)[span_63](end_span).
+  - Bonyeza 🧪 Test 3x-ui: Itaonyesha [API v3.x], idadi ya Inbounds
+    (ID, protocol, port, remark) na jumla ya clients[span_64](start_span)[span_64](end_span).
+• Kumbuka: Default Inbound ID, Default Host, Default Port, na Default
+  Protocol kwenye Setup ni AKIBA TU (Global Fallback). Bot huzitumia
+  tu endapo bidhaa husika imeacha mipangilio yake wazi[span_65](start_span)[span_65](end_span).
+
+[EN]
+The bot connects natively to 3x-ui v3.x using an Admin-scoped Bearer API
+Token only (no username/password required, fully compatible with 2FA)[span_66](start_span)[span_66](end_span).
+Configure Panel URL (including secret subpath) + API Token under:
+/admin -> Setup -> 3x-ui VPN API, then tap Test 3x-ui to verify live
+v3.x connectivity and list available Inbounds[span_67](start_span)[span_67](end_span). Global Inbound/Host/Port/
+Protocol values act solely as fallbacks when left unset on a product[span_68](start_span)[span_68](end_span).
+
+
+2. AINA MBILI ZA BIDHAA ZA 3X-UI (PRODUCT TYPES)
+--------------------------------------------------------------------
+[SW]
+A) XUI (Auto Config Link — Hakuna Kupakia Stoo):
+   • Bot hutengeneza client moja kwa moja kwenye 3x-ui punde mteja
+     anapolipa (Wallet, Binance Pay, BEP20, au Selcom Lipa)[span_69](start_span)[span_69](end_span).
+   • Inazalisha UUID yenye alama ya Global eSIM (910ba1e5-...), inathibitisha
+     kwa readback kuwa UUID iliyoingia Xray ni ileile 100%, kisha inamtumia
+     mteja link tayari ya vmess://, vless://, au trojan://[span_70](start_span)[span_70](end_span).
+
+B) XUI_FILE (Mafaili Yaliyofungwa .npvt / .npvs):
+   • Ndani ya /admin -> Products -> chagua bidhaa -> bonyeza 🎲 Zalisha UUID 10[span_71](start_span)[span_71](end_span).
+   • Weka UUID hiyo ndani ya app ya NPV/Xray, funga faili, na lihifadhi
+     kwa jina lenye UUID yake (mfano: Global_eSIM_910ba1e5-xxxx....npvt)[span_72](start_span)[span_72](end_span).
+   • Pakia mafaili kupitia 📁 Upload .npvt/.npvs Files (UUID). Bot inazuia
+     UUID kujirudia (duplicate protection)[span_73](start_span)[span_73](end_span).
+   • Mteja akinunua, bot inawasha UUID ileile ya faili kwenye 3x-ui na
+     kumtumia faili lake papo hapo[span_74](start_span)[span_74](end_span).
+
+[EN]
+A) XUI (Auto Config Link): Unlimited automated provisioning without
+   pre-uploaded stock[span_75](start_span)[span_75](end_span). Creates a 3x-ui client with a 910ba1e5-... UUID,
+   verifies the stored UUID via readback, and delivers a ready URI[span_76](start_span)[span_76](end_span).
+B) XUI_FILE (Locked .npvt/.npvs Files): Generate 910ba1e5-... UUIDs via
+   the product menu, lock files using those UUIDs in the filename, and
+   upload them[span_77](start_span)[span_77](end_span). On purchase, the bot activates the exact file UUID on
+   3x-ui and delivers the document[span_78](start_span)[span_78](end_span).
+
+
+3. MPANGILIO WA KILA BIDHAA (PER-PRODUCT PORT 80/443, HOST & SNI)
+--------------------------------------------------------------------
+[SW]
+Bidhaa nyingi tofauti zinaweza kushirikiana INBOUND ID MOJA (mfano #101
+au #103 nyuma ya Caddy) huku kila moja ikiwa na Host, SNI, na Port yake:
+• Njia: /admin -> 📦 Store & Stock -> 📦 Products -> chagua bidhaa ->
+  🚀 3x-ui (Port/Host/SNI)[span_79](start_span)[span_79](end_span).
+• Mpangilio wa kutuma (sehemu za mwisho ni hiari):
+  InboundID | GB | Protocol | Host | SNI | Port[span_80](start_span)[span_80](end_span).
+• Mifano (Caddy Port 80 na 443):
+  - Port 80 (WS bila TLS):
+    103 | 50 | vmess | host-yako.com | g.rayoo.uk | 80[span_81](start_span)[span_81](end_span).
+  - Port 443 (WS + TLS — bot inawasha TLS kiotomatiki kwenye port 443):
+    103 | 50 | vmess | saily.com | g.rayoo.uk | 443[span_82](start_span)[span_82](end_span).
+  - Kurudisha default ya Setup kwenye kipengele chochote: andika DEFAULT[span_83](start_span)[span_83](end_span).
+• Muda wa Kifurushi (Validity): Weka idadi ya siku (mfano 30) kupitia
+  ⏳ Validity (0 = bila ukomo wa siku)[span_84](start_span)[span_84](end_span).
+• Kubadili Host/SNI/Port Baadaye: Ukibadili kwenye bidhaa, mteja
+  akibonyeza "Resend" anapata link mpya papo hapo kwa UUID ileile[span_85](start_span)[span_85](end_span).
+
+[EN]
+Multiple products can share the same Inbound ID (e.g., behind Caddy on
+ports 80 and 443) while having distinct Host, SNI, Port, GB, and Validity
+Days[span_86](start_span)[span_86](end_span). Send: InboundID | GB | Protocol | Host | SNI | Port[span_87](start_span)[span_87](end_span). Port 443
+auto-enables TLS for WS/gRPC/HTTPUpgrade/XHTTP; Port 80 stays non-TLS[span_88](start_span)[span_88](end_span).
+Updating Host/SNI/Port on a product immediately applies when customers
+tap Resend (preserving their existing UUID)[span_89](start_span)[span_89](end_span).
+
+
+4. MTIRIRIKO WA MTEJA (PROVISIONING, USAGE & 1-CLICK RENEWAL)
+--------------------------------------------------------------------
+[SW]
+• Idempotent Retry: Kama Telegram itakwama kutuma ujumbe, bot inahifadhi
+  config na kujaribu tena bila kumtengenezea mteja client wa pili 3x-ui[span_90](start_span)[span_90](end_span).
+• Kuangalia Matumizi (Usage): Mteja anabonyeza kitufe cha matumizi kwenye
+  oda yake kuona GB zilizotumika/zilizobaki na muda uliobaki (cooldown 10s)[span_91](start_span)[span_91](end_span).
+• 1-Click Renewal: Mteja anaweza kuongeza muda/GB (kwa Wallet au Selcom
+  SMS) kwenye UUID na faili lilelile hata stoo ya .npvt ikiwa 0 — bot
+  huongeza expiryTime, husasisha totalGB, na kureset traffic kurudi 0[span_92](start_span)[span_92](end_span).
+
+[EN]
+• Idempotent Delivery: If Telegram delivery temporarily fails, retries
+  reuse the already-provisioned client without creating duplicates[span_93](start_span)[span_93](end_span).
+• Live Usage Check: Customers inspect used/remaining GB and expiry directly
+  from their order (10-second rate limit)[span_94](start_span)[span_94](end_span).
+• 1-Click Renewal: Extends expiry, refreshes GB quota, and resets traffic
+  on the same UUID/file (works even when .npvt file stock is 0)[span_95](start_span)[span_95](end_span).
+
+
+5. USIMAMIZI WA ADMIN (/order, INSPECTOR, DELETE & AUTO-REFUND)
+--------------------------------------------------------------------
+[SW]
+• Tafuta Oda: Tuma /order <code / email / username / filename>[span_96](start_span)[span_96](end_span).
+• 3x-ui Client Inspector (ndani ya kadi ya /order):
+  - Hali ya moja kwa moja (ACTIVE / DISABLED / EXPIRED), GB, na muda[span_97](start_span)[span_97](end_span).
+  - 🟢/🔴 Enable / Disable: Kuwasha au kuzima client papo hapo[span_98](start_span)[span_98](end_span).
+  - ♻️ Reset Traffic: Kufuta matumizi ya GB kurudi 0[span_99](start_span)[span_99](end_span).
+  - 🔄 Renew: Kuongeza muda na GB za bidhaa husika[span_100](start_span)[span_100](end_span).
+  - 🗑️ Delete Client (3x-ui): Kumfuta client kabisa kwenye panel ya 3x-ui
+    (inahitaji uthibitisho + 2FA gate, na huingia kwenye Audit Log: XUI_DELETE)[span_101](start_span)[span_101](end_span).
+• Refund & Ulinzi wa Double-Refund:
+  - Ukirefund oda yoyote (/order Refund au Stuck Refund), bot:
+    1) Inamfuta client huyo moja kwa moja kwenye 3x-ui (fallback: disable)[span_102](start_span)[span_102](end_span).
+    2) Inaweka muhuri wa refunded_at ili oda isiwahi kurefundiwa mara 2
+       wala kurudi kwenye Stuck/Retry queue[span_103](start_span)[span_103](end_span).
+• Cross-Product Replacement: Ukibadilisha oda ya 3x-ui na bidhaa mpya,
+  client wa zamani huzimwa kiotomatiki kabla ya kutoa mpya[span_104](start_span)[span_104](end_span).
+
+[EN]
+• Order Lookup: Use /order <code/email/username/filename> to open the
+  order card and 3x-ui Client Inspector[span_105](start_span)[span_105](end_span).
+• Inspector Actions: Live status/usage, Enable/Disable toggle, Reset
+  Traffic, Renew, and confirmed Delete Client (2FA-gated, audited as
+  XUI_DELETE)[span_106](start_span)[span_106](end_span).
+• Refund & Double-Refund Lock: Refunding via /order or Stuck Refund
+  automatically deletes the order's 3x-ui client (with disable fallback)
+  and stamps refunded_at atomically so the order can never be refunded
+  twice or re-enter delivery queues[span_107](start_span)[span_107](end_span).
+
+
+6. UKAGUZI WA HARAKA (TROUBLESHOOTING CHECKLIST)
+--------------------------------------------------------------------
+[SW / EN]
+• Client ameundwa 3x-ui lakini hana intaneti:
+  1) Kagua Caddyfile: hakikisha path (mfano /kabut) inapeleka kwenye port
+     sahihi ya Inbound (mfano 127.0.0.1:10001)[span_108](start_span)[span_108](end_span).
+  2) Kagua Port & TLS: Port 80 = non-TLS, Port 443 = TLS (SNI = domain
+     ya Caddy kama g.rayoo.uk, Address = bug host kama saily.com)[span_109](start_span)[span_109](end_span).
+  3) Kagua IP Limit: kama mtandao unabadili IP mara kwa mara au upo nyuma
+     ya proxy, hakikisha IP Limit haijakata muunganisho kwenye 3x-ui[span_110](start_span)[span_110](end_span).
+• API Token Rejected (HTTP 401/403): Hakikisha Token ina Admin scope na
+  Panel URL ina subpath sahihi bila makosa ya herufi[span_111](start_span)[span_111](end_span).
+• Msaada wa Haraka: Bonyeza 🧪 Test 3x-ui kwenye Setup kuthibitisha API[span_112](start_span)[span_112](end_span).
+
+[MWISHO WA MWONGOZO WA 3X-UI / END OF 3X-UI GUIDE]
+
+
+================================================================================
+MUENDELEZO WA VIPENGELE VIPYA / NEW FEATURES CHANGELOG
+(Sasisha sehemu hii kila unapoongeza kipengele kipya / Append new features here)
+================================================================================
+- [2026-11-27] Security Audit Hardening (78 Fixes): Fixed refund_order_atomic
+  (bot_settings rate & exact wallet units), 3x-ui o:rnw: renewal crash, SSH_FILE
+  uploads, Gift code rotation, gift/welcome stock wipe protection, 2FA + Audit
+  on Refund/Replace/Clear Stock, Strict TransID Mode default ON, Vendor type
+  isolation, and 3x-ui session auto-relogin[span_113](start_span)[span_113](end_span).
+- [2026-11-27] Product Description Limit (3,500 chars) & Local Payment Only
+  (TZS Pekee): Expanded description limit to 3,500 chars with safe card preview,
+  and enforced TZS-only payment mode server-side everywhere[span_114](start_span)[span_114](end_span).
+- [2026-11-27] Admin System Shortcuts & Health Metrics: Added "Selcom SMS
+  Monitor", "Digest: ON/OFF", and "Admin Guide (.txt)" buttons under System &
+  Backup; added Binance X-MBX-USED-WEIGHT-1M to /health; DejaVu fonts for /chart[span_115](start_span)[span_115](end_span).
+- [2026-11-27] Per-Channel Social Proof & Scheduled Channel Posts: Toggle
+  Social Proof independently per channel inside Channels Hub, and schedule
+  Channel Post Builder messages for 1h/3h/6h/12h/24h auto-publishing[span_116](start_span)[span_116](end_span).
+- [2026-11-27] Separate Bilingual Guides (SW & EN) — Approved Vendors Only:
+  Added in-bot Vendor Stock Guide (SW/EN switcher + .txt download) strictly
+  gated to ACTIVE approved vendors and attached to approval DMs, plus Owner-only
+  Admin Guide (.txt) inside Admin -> System & Backup with this running changelog[span_117](start_span)[span_117](end_span).
+- [2026-11-27] Double-Refund Lock & 3x-ui v3.x API Token-Only Automation:
+  Sealed double-refund across /order, Stuck Delivery, Paid-No-Stock, and
+  Disputed Vendor queues (refunded_at IS NULL everywhere + auto-disable
+  3x-ui client on refund). Upgraded XuiClient & Setup UI to native 3x-ui
+  v3.x /panel/api/clients/* with Bearer API Token only (auto panel links,
+  renewal, traffic, enable/disable, reset & delete)[span_118](start_span)[span_118](end_span).
+- [2026-11-27] Per-Product 3x-ui Port (80/443), Custom Host & SNI:
+  Each XUI product now supports its own Port (e.g. 80 WS non-TLS or 443
+  WS TLS behind Caddy), Custom Host, and Custom SNI via Admin -> Products
+  -> 3x-ui (Port/Host/SNI), applied automatically on checkout & Resend[span_119](start_span)[span_119](end_span).
+- [2026-11-27] 3x-ui v3.x Exact UUID Preservation & Readback Verification:
+  Fixed 3x-ui v3.x UUID mismatch where /panel/api/clients/add expected
+  the 'uuid' field; added post-create readback check so delivered VMess/
+  VLESS URIs always match the exact UUID active in Xray[span_120](start_span)[span_120](end_span).
+- [2026-11-27] 3x-ui Auto-Delete on Refund & Manual Delete Client Button:
+  Refunding an order (/order or Stuck Refund) now automatically deletes
+  its 3x-ui client from the panel; added a confirmed 'Delete Client'
+  button inside /order and the 3x-ui Client Inspector (audit: XUI_DELETE)[span_121](start_span)[span_121](end_span).
+- [2026-11-27] Added Full 3x-ui Auto-VPN Operational Guide (SW/EN):
+  Documented API Token v3.x setup, XUI vs XUI_FILE (.npvt), per-product
+  Port 80/443 + Host/SNI behind Caddy, renewals, Delete Client, Auto-Delete
+  on Refund, and troubleshooting inside MWONGOZO_ADMIN_SW_EN.txt[span_122](start_span)[span_122](end_span).
+- [2026-11-28] 3x-ui Free Trial (Telegram-ID Locked):
+  Added one-time 3x-ui Free Trial locked atomically per Telegram ID
+  (xui_trial_claims table + tgId tag + hour-precision expiry + limitIp=1).
+  Configure under /admin -> Setup -> 3x-ui VPN API -> Free Trial[span_123](start_span)[span_123](end_span).
+- [2026-11-29] Domain/Services Layer, Header-First Webhook Auth & Stock Expiry
+  Timestamp Consistency: Added app/domain/ & app/services/ (Catalog, Checkout,
+  Provisioning, Gateway, Ops, Webhook Security & Multi-Channel Adapters),
+  defaulted ALLOW_LEGACY_QUERY_SECRET to "0", unified stock expiry timestamps
+  via _utc_now_ts(), and updated Admin & Vendor guides (SW & EN)[span_124](start_span)[span_124](end_span)[span_125](start_span)[span_125](end_span).
+- [TEMPLATE] [YYYY-MM-DD] <Feature Name>: <Short description in SW / EN>[span_126](start_span)[span_126](end_span)
+================================================================================

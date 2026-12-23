@@ -1,0 +1,24 @@
+# DukaBot — Project Context & Architecture
+- VPS Folder: ~/dukabot | Container: dukabot (service: esim-bot)
+- Docker Security: read_only: true, non-root user 10001:10001, cap_drop: ALL, no-new-privileges:true, DB_PATH-aware HEALTHCHECK (DB SELECT 1 + event-loop watchdog), local-only Selcom SMS webhook 127.0.0.1:8787
+- Volumes: ./data:/app/data (writable SQLite & files), ./:/app/host_src:ro (read-only source for backups)
+- Database: SQLite WAL off-loop via dedicated single-worker ThreadPoolExecutor (app/db_async.py), BEGIN IMMEDIATE atomic transactions, UNIQUE orders.tx_uid, per-user coupons, cross-table proof/SMS dedupe (orders <-> wallet_topups), dHash Hamming <= 4 + 24MP safe image guard
+- Managed from Android via Termux/SSH using deploy_safe.sh (compileall + run_tests.sh + docker compose up -d --build + healthy check).
+- Products: ESIM (QR/LPA/iOS 1-Tap), CODE (accounts/vouchers/keys), FILE (.hc/.npvt/.ovpn/.zip/.pdf, etc.), Country Lock (longest-prefix + DB-level enforcement)
+- Payments:
+  - Binance Pay (Note order_code auto-verify or Pay Order/Tx ID + cancelled-order auto-wallet recovery)
+  - USDT BEP20 (TxID + strict ±tolerance anti-hijack upper bound with auto-detach + 5s skew guard)
+  - Selcom Lipa Namba (exact TZS amount + MacroDroid SMS atomic receipt claim/delivery + manual screenshot fallback + staff cap & audit)
+  - Wallet (2-step confirm + PAID_NO_STOCK self-refund + Stuck Delivery Refund & Free Stock)
+  - Referrals, Redeem Codes (HMAC + lockout), Waitlist Restock Alerts, Self-Service Resend (5/order cap)
+- Zero-Config + Hot-Reload: .env requires BOT_TOKEN & ADMIN_IDS (+ BACKUP_PASSPHRASE for AES-256-GCM encrypted backups of env.enc, .redeem_secret.enc, esim_bot.db.enc & local backups; .pickle & symlinks excluded); settings managed in Telegram (/admin -> System & Backup -> Store & Payment Setup).
+- Ops & Monitoring: /digest (nightly Executive Digest + F2 Ledger Integrity + F7 Profit/Margin), /health, /audit, /csv, /fraud, /2fa (fail-closed TOTP + anti-replay), /sms (private + Semaphore + auth lockout), /inbox (Quick Replies + last 3 orders context), Unmatched Deposits panel, Welcome Gift circuit breaker.
+- Growth, Retention & Inventory:
+  - Self-Service Wallet Top-Up (app/database_topup.py, app/handlers/topup.py)
+  - Unified Pricing: VIP Reseller + Bundle Discounts + Scheduled Flash Sales (app/pricing.py)
+  - Loyalty Tiers & Auto-Cashback (Bronze/Silver/Gold Wallet cashback on new paid orders, app/database_lifecycle.py)
+  - Supplier Batch Tagging, 1-Tap Hash Disable, Stock Expiry Guard (auto-disable + 3-day alert), and Unit Cost / Profit Margin Dashboard (app/database_lifecycle.py, app/lifecycle_jobs.py)
+  - Post-Purchase Feedback + F9 Renewal Reminders
+- Maintenance & Resilience (Wave 8): Daily Auto-Retention Purge (>180d logs/closed support/SMS PII scrub, preserving all financial & anti-replay records) and proactive MacroDroid Offline/Recovery alerts when Selcom orders are open.
+- Automation: install.sh (umask 077, auto-passphrase, atomic decrypt), dukabotbackup.sh (container env read, AES-256-GCM), deploy_safe.sh, run_tests.sh (121+ automated tests).
+- Marketplace (Wave 9A + 9B): Multi-vendor tenant shops (/vendor, v:*, va:*, vc:*), mandatory Owner approval for shops & products, 10% platform commission, Auto-Stock (ESIM/CODE/FILE) & MANUAL delivery via bot, 24h Escrow with buyer confirm/dispute freeze & Owner 2FA payout/refund controls.
