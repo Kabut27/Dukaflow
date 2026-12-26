@@ -47,12 +47,12 @@ cd /root/dukabot
 git config core.sshCommand \
   "ssh -i /root/.ssh/dukabot_deploy -o IdentitiesOnly=yes"
 
-sudo bash deploy.sh
+sudo bash deploy.sh --fresh
 ```
-1. Kama `.env` haipo, `deploy.sh` itafungua `install.sh` na kusakinisha Docker kiotomatiki.
-2. Chagua **`1` (New Install)**.
-3. Ingiza `BOT_TOKEN`, `ADMIN_IDS`, na `BACKUP_PASSPHRASE` *(au Enter itengeneze nenosiri imara — lihifadhi!)*.
-4. Kwenye Telegram tuma **`/admin` → System & Backup → Store & Payment Setup**.
+Amri hii ya fresh install itafungua `install.sh` na kusakinisha Docker kiotomatiki kama haipo.
+1. Chagua **`1` (New Install)**.
+2. Ingiza `BOT_TOKEN`, `ADMIN_IDS`, na `BACKUP_PASSPHRASE` *(au Enter itengeneze nenosiri imara — lihifadhi!)*.
+3. Kwenye Telegram tuma **`/admin` → System & Backup → Store & Payment Setup**.
 
 *(Kwa HTTPS/Mini App `/app` na `/api/shop`, endesha `bash caddy.sh`.)*
 
